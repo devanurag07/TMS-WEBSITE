@@ -35,6 +35,7 @@ import playSalon from "@/assets/current-operations/PLAY-SALON.jpeg";
 import natTirunelveli from "@/assets/current-operations/NAT-TIRUNELVELI.jpeg";
 import natCoimbatore from "@/assets/current-operations/NAT-COIMBATORE.jpeg";
 import natKozhikode from "@/assets/current-operations/NAT-KOZHIKODE.jpeg";
+import prismaaKolkata from "@/assets/current-operations/PRISMAA-KOLKATA.jpeg";
 import natBangalore from "@/assets/current-operations/NAT-BANGLORE.jpeg";
 import bespokeSalon from "@/assets/current-operations/BESPOKE.jpeg";
 import natChennai from "@/assets/current-operations/NAT-CHENNAI.jpeg";
@@ -289,6 +290,13 @@ const domesticRegions: DeploymentRegion[] = [
         isUpcoming: true,
       },
       {
+        id: 77,
+        image: ops12,
+        name: "Luxe Lotus",
+        location: "Kozhikode",
+        isUpcoming: true,
+      },
+      {
         id: 68,
         image: ops12,
         name: "J Salon",
@@ -433,6 +441,12 @@ const domesticRegions: DeploymentRegion[] = [
         image: trimXSalon,
         name: "TrimX Studios",
         location: "Kharagpur",
+      },
+      {
+        id: 78,
+        image: prismaaKolkata,
+        name: "Prismaa Salon",
+        location: "Kolkata",
       },
     ],
   },

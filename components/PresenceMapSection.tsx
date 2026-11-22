@@ -44,9 +44,9 @@ const operationalMarkers: MapMarker[] = [
   {
     name: "Kolkata",
     coordinates: [88.3639, 22.5726],
-    labelOffset: { x: 0, y: -12 },
-    anchor: "middle",
-    count: 1,
+    labelOffset: { x: 12, y: -2 },
+    anchor: "start",
+    count: 2,
   },
   {
     name: "Bangalore",
@@ -192,8 +192,8 @@ const operationalMarkers: MapMarker[] = [
   {
     name: "Kharagpur",
     coordinates: [87.3237, 22.346],
-    labelOffset: { x: 12, y: 16 },
-    anchor: "start",
+    labelOffset: { x: -12, y: 8 },
+    anchor: "end",
     count: 1,
   },
   {
@@ -229,7 +229,7 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [75.7804, 11.2588],
     labelOffset: { x: -12, y: 4 },
     anchor: "end",
-    count: 2,
+    count: 3,
   },
   {
     name: "Vadakara",
@@ -281,6 +281,13 @@ const upcomingMarkers: MapMarker[] = [
     coordinates: [86.595, 25.8838],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
+    count: 1,
+  },
+  {
+    name: "Attingal",
+    coordinates: [76.816, 8.6966],
+    labelOffset: { x: -12, y: 36 },
+    anchor: "end",
     count: 1,
   },
 ];
@@ -378,6 +385,7 @@ const zoneConfigs: {
       "Chalakudy",
       "Kochi",
       "Kollam",
+      "Attingal",
       "Tirunelveli",
     ],
   },

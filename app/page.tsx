@@ -81,6 +81,8 @@ import logoJSalon from "@/assets/clients-logos/standalone-salons-india/j-salon-u
 import logoHeadzone from "@/assets/clients-logos/standalone-salons-india/headzone.jpeg";
 import logoLsSalonAcademy from "@/assets/clients-logos/standalone-salons-india/LS-SALON-ACADEMY.png";
 import logoSalon24 from "@/assets/clients-logos/standalone-salons-india/salon24.jpeg";
+import logoLuxeLotus from "@/assets/clients-logos/standalone-salons-india/LUXE-LOTUS.png";
+import logoPrismaa from "@/assets/clients-logos/standalone-salons-india/PRISMAA-SALON.jpeg";
 
 import PresenceMapSection from "@/components/PresenceMapSection";
 import WorldPresenceMapSection from "@/components/WorldPresenceMapSection";
@@ -152,9 +154,11 @@ const standaloneSalonsIndiaBrands: BrandLogo[] = [
   { name: "J Salon Unisex", logo: logoJSalon },
   { name: "La Nova", logo: logoLaNova },
   { name: "LS Salon Academy", logo: logoLsSalonAcademy },
+  { name: "Luxe Lotus", logo: logoLuxeLotus },
   { name: "OQ Derm", logo: logoOqDerm },
   { name: "ORUM", logo: logoOrum },
   { name: "Play Salon", logo: logoPlaySalon },
+  { name: "Prismaa Salon", logo: logoPrismaa },
   { name: "Rajuls", logo: logoRajuls },
   { name: "RC Studios", logo: logoRcStudios },
   { name: "Salon 24 Prive", logo: logoSalon24 },
