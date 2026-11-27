@@ -29,6 +29,7 @@ import logoDivaLounge from "@/assets/clients-logos/international/DIVA LOUNGE.png
 import logoFrancisBeauty from "@/assets/clients-logos/international/FRANCIS SALON.jpeg";
 import logoKteis from "@/assets/clients-logos/international/kteis-logo.png";
 import logoTej from "@/assets/clients-logos/international/TEJ WHITE.png";
+import logoPrelook from "@/assets/clients-logos/international/PRELOOK.jpeg";
 
 // Client logos - Salon Chains India
 import logoFlorianHurel from "@/assets/clients-logos/salon-chains-india/FLORIAN HUREL SALON.png";
@@ -115,6 +116,7 @@ const internationalBrands: BrandLogo[] = [
   { name: "Francis Beauty", logo: logoFrancisBeauty },
   { name: "KTEIS", logo: logoKteis },
   { name: "Maletti", logo: logoMaletti },
+  { name: "Prelook", logo: logoPrelook },
   { name: "TJ's Beauty Café", logo: logoTej },
 ];
 

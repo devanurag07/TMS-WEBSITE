@@ -64,6 +64,7 @@ import sigmaDisplayPune from "@/assets/current-operations/sigma-display-pune.jpe
 import naturalsNxtKollam from "@/assets/current-operations/naturals-nxt-kollam.jpeg";
 import tejBeautyCafeKenya from "@/assets/current-operations/tej-beauty-cafe-kenya.jpeg";
 import naturalsNxtBtmLayout from "@/assets/current-operations/naturals-nxt-btm-layout.jpeg";
+import naturalsNxtTambaram from "@/assets/current-operations/naturals-nxt-tambaram.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
 
@@ -329,10 +330,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 76,
-        image: ops12,
+        image: naturalsNxtTambaram,
         name: "Naturals NXT",
         location: "Tambaram, Chennai",
-        isUpcoming: true,
       },
     ],
   },

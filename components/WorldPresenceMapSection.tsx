@@ -24,7 +24,7 @@ type MapMarker = {
 };
 
 const HIGHLIGHTED_COUNTRIES = new Set(["Italy", "Qatar", "Kuwait", "Greece", "Kenya"]);
-const UPCOMING_COUNTRIES = new Set<string>([]);
+const UPCOMING_COUNTRIES = new Set<string>(["Israel"]);
 
 const operationalCountryMarkers: MapMarker[] = [
   {
@@ -60,6 +60,12 @@ const operationalCountryMarkers: MapMarker[] = [
 ];
 
 const upcomingCountryMarkers: MapMarker[] = [
+  {
+    name: "Israel",
+    coordinates: [34.8516, 31.0461],
+    labelOffset: { x: -12, y: 4 },
+    anchor: "end",
+  },
 ];
 
 const WorldPresenceMapSection = () => {
