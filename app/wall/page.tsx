@@ -26,9 +26,9 @@ type WallItem = {
 };
 
 const stats = [
-  { value: "60+", label: "Installations" },
-  { value: "25+", label: "Cities" },
-  { value: "5+", label: "Countries" },
+  { value: "80+", label: "Installations" },
+  { value: "35+", label: "Cities" },
+  { value: "6+", label: "Countries" },
 ];
 
 const wallItems: WallItem[] = [

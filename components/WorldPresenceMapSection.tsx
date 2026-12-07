@@ -92,7 +92,7 @@ const WorldPresenceMapSection = () => {
           className="text-gray-500 max-w-xl mx-auto text-sm md:text-base"
         >
           International salon partners bringing Smart Mirror technology to
-          clients across Europe and the Middle East
+          clients across Europe, the Middle East and Africa
         </Typography>
       </div>
 

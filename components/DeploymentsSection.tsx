@@ -65,6 +65,11 @@ import naturalsNxtKollam from "@/assets/current-operations/naturals-nxt-kollam.j
 import tejBeautyCafeKenya from "@/assets/current-operations/tej-beauty-cafe-kenya.jpeg";
 import naturalsNxtBtmLayout from "@/assets/current-operations/naturals-nxt-btm-layout.jpeg";
 import naturalsNxtTambaram from "@/assets/current-operations/naturals-nxt-tambaram.jpeg";
+import trendzLuxeDimapur from "@/assets/current-operations/trendz-luxe-dimapur.jpeg";
+import orisSalonSriVijayaPuram from "@/assets/current-operations/oris-salon-sri-vijaya-puram.jpeg";
+import ilLussoGreece from "@/assets/current-operations/il-lusso-greece.jpeg";
+import headzoneHaridwar from "@/assets/current-operations/headzone-haridwar.jpeg";
+import hoorSalonPathankot from "@/assets/current-operations/hoor-salon-pathankot.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
 
@@ -133,6 +138,11 @@ const internationalOperations: DeploymentItem[] = [
     image: tejBeautyCafeKenya,
     name: "Tej Beauty Café",
     location: "Kenya",
+  },  {
+    id: 81,
+    image: ilLussoGreece,
+    name: "Il Lusso Salon",
+    location: "Greece",
   },
 ];
 
@@ -197,9 +207,15 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 69,
-        image: ops12,
+        image: headzoneHaridwar,
         name: "Head Zone Salon",
         location: "Haridwar",
+      },
+      {
+        id: 82,
+        image: hoorSalonPathankot,
+        name: "Hoor Salon",
+        location: "Pathankot",
         isUpcoming: true,
       },
     ],
@@ -414,7 +430,7 @@ const domesticRegions: DeploymentRegion[] = [
   },
   {
     title: "East",
-    states: ["West Bengal", "Bihar", "Odisha", "Arunachal Pradesh"],
+    states: ["West Bengal", "Bihar", "Odisha", "Arunachal Pradesh", "Nagaland", "Andaman and Nicobar Islands"],
     items: [
       { id: 9, image: ops9, name: "OQ Derm", location: "Kolkata" },
       {
@@ -447,6 +463,19 @@ const domesticRegions: DeploymentRegion[] = [
         image: prismaaKolkata,
         name: "Prismaa Salon",
         location: "Kolkata",
+      },
+      {
+        id: 79,
+        image: trendzLuxeDimapur,
+        name: "Trendz Luxe Salon",
+        location: "Dimapur",
+      },
+      {
+        id: 80,
+        image: orisSalonSriVijayaPuram,
+        name: "Oris Unisex Salon",
+        location: "Sri Vijaya Puram",
+        isUpcoming: true,
       },
     ],
   },

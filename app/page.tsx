@@ -30,6 +30,7 @@ import logoFrancisBeauty from "@/assets/clients-logos/international/FRANCIS SALO
 import logoKteis from "@/assets/clients-logos/international/kteis-logo.png";
 import logoTej from "@/assets/clients-logos/international/TEJ WHITE.png";
 import logoPrelook from "@/assets/clients-logos/international/PRELOOK.jpeg";
+import logoIlLusso from "@/assets/clients-logos/international/IL-LUSSO.jpeg";
 
 // Client logos - Salon Chains India
 import logoFlorianHurel from "@/assets/clients-logos/salon-chains-india/FLORIAN HUREL SALON.png";
@@ -84,6 +85,8 @@ import logoLsSalonAcademy from "@/assets/clients-logos/standalone-salons-india/L
 import logoSalon24 from "@/assets/clients-logos/standalone-salons-india/salon24.jpeg";
 import logoLuxeLotus from "@/assets/clients-logos/standalone-salons-india/LUXE-LOTUS.png";
 import logoPrismaa from "@/assets/clients-logos/standalone-salons-india/PRISMAA-SALON.jpeg";
+import logoTrendzLuxe from "@/assets/clients-logos/standalone-salons-india/TRENDZ-LUXE.jpeg";
+import logoOris from "@/assets/clients-logos/standalone-salons-india/ORIS-SALON.jpeg";
 
 import PresenceMapSection from "@/components/PresenceMapSection";
 import WorldPresenceMapSection from "@/components/WorldPresenceMapSection";
@@ -114,6 +117,7 @@ type BrandLogo = { name: string; logo: typeof logoMaletti };
 const internationalBrands: BrandLogo[] = [
   { name: "Diva Lounge", logo: logoDivaLounge },
   { name: "Francis Beauty", logo: logoFrancisBeauty },
+  { name: "Il Lusso Salon", logo: logoIlLusso },
   { name: "KTEIS", logo: logoKteis },
   { name: "Maletti", logo: logoMaletti },
   { name: "Prelook", logo: logoPrelook },
@@ -158,6 +162,7 @@ const standaloneSalonsIndiaBrands: BrandLogo[] = [
   { name: "LS Salon Academy", logo: logoLsSalonAcademy },
   { name: "Luxe Lotus", logo: logoLuxeLotus },
   { name: "OQ Derm", logo: logoOqDerm },
+  { name: "Oris Unisex Salon", logo: logoOris },
   { name: "ORUM", logo: logoOrum },
   { name: "Play Salon", logo: logoPlaySalon },
   { name: "Prismaa Salon", logo: logoPrismaa },
@@ -167,6 +172,7 @@ const standaloneSalonsIndiaBrands: BrandLogo[] = [
   { name: "Shivanjali Wellness", logo: logoShivanjali },
   { name: "SVSDM", logo: logoSvsdm },
   { name: "The Little Hair Salon", logo: logoTheLittleHairSalon },
+  { name: "Trendz Luxe Salon", logo: logoTrendzLuxe },
   { name: "TrimX Studios", logo: logoTrimX },
   { name: "Wings", logo: logoWings },
 ];

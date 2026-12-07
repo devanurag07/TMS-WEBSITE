@@ -74,7 +74,7 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [76.332, 10.3119],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
-    count: 1,
+    count: 2,
   },
   {
     name: "Vuyyuru",
@@ -190,6 +190,13 @@ const operationalMarkers: MapMarker[] = [
     count: 1,
   },
   {
+    name: "Dimapur",
+    coordinates: [93.7266, 25.9063],
+    labelOffset: { x: 12, y: 4 },
+    anchor: "start",
+    count: 1,
+  },
+  {
     name: "Kharagpur",
     coordinates: [87.3237, 22.346],
     labelOffset: { x: -12, y: 8 },
@@ -289,6 +296,12 @@ const upcomingMarkers: MapMarker[] = [
     labelOffset: { x: -12, y: 36 },
     anchor: "end",
     count: 1,
+  },  {
+    name: "Sri Vijaya Puram",
+    coordinates: [92.7265, 11.6234],
+    labelOffset: { x: -12, y: 4 },
+    anchor: "end",
+    count: 1,
   },
 ];
 
@@ -363,9 +376,17 @@ const zoneConfigs: {
   {
     key: "east",
     label: "East & Northeast",
-    center: [90, 24],
-    scale: 2200,
-    cities: ["Kolkata", "Kharagpur", "Bhubaneswar", "Lohit", "Saharsa"],
+    center: [91, 20],
+    scale: 1600,
+    cities: [
+      "Kolkata",
+      "Kharagpur",
+      "Bhubaneswar",
+      "Lohit",
+      "Dimapur",
+      "Saharsa",
+      "Sri Vijaya Puram",
+    ],
   },
   {
     key: "south",
@@ -430,7 +451,7 @@ const PresenceMapSection = () => {
           variant="subheading"
           className="text-teal-400 uppercase tracking-widest mb-1 md:mb-2"
         >
-          60+ Salons
+          80+ Salons
         </Typography>
         <Typography variant="h1" className="text-white">
           Across India
