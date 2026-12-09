@@ -66,10 +66,11 @@ import tejBeautyCafeKenya from "@/assets/current-operations/tej-beauty-cafe-keny
 import naturalsNxtBtmLayout from "@/assets/current-operations/naturals-nxt-btm-layout.jpeg";
 import naturalsNxtTambaram from "@/assets/current-operations/naturals-nxt-tambaram.jpeg";
 import trendzLuxeDimapur from "@/assets/current-operations/trendz-luxe-dimapur.jpeg";
-import orisSalonSriVijayaPuram from "@/assets/current-operations/oris-salon-sri-vijaya-puram.jpeg";
 import ilLussoGreece from "@/assets/current-operations/il-lusso-greece.jpeg";
+import theMostCareGreece from "@/assets/current-operations/the-most-care-greece.jpeg";
+import jSalonAnanthapur from "@/assets/current-operations/j-salon-ananthapur.jpeg";
+import page3Kochi from "@/assets/current-operations/page3-kochi.jpeg";
 import headzoneHaridwar from "@/assets/current-operations/headzone-haridwar.jpeg";
-import hoorSalonPathankot from "@/assets/current-operations/hoor-salon-pathankot.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
 
@@ -144,6 +145,12 @@ const internationalOperations: DeploymentItem[] = [
     name: "Il Lusso Salon",
     location: "Greece",
   },
+  {
+    id: 83,
+    image: theMostCareGreece,
+    name: "The Most Care",
+    location: "Greece",
+  },
 ];
 
 const domesticRegions: DeploymentRegion[] = [
@@ -213,7 +220,7 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 82,
-        image: hoorSalonPathankot,
+        image: ops12,
         name: "Hoor Salon",
         location: "Pathankot",
         isUpcoming: true,
@@ -280,10 +287,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 47,
-        image: ops12,
+        image: page3Kochi,
         name: "PAGE 3",
         location: "Kochi",
-        isUpcoming: true,
       },
       {
         id: 58,
@@ -315,10 +321,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 68,
-        image: ops12,
+        image: jSalonAnanthapur,
         name: "J Salon",
         location: "Ananthapur",
-        isUpcoming: true,
       },
       {
         id: 63,
@@ -472,7 +477,7 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 80,
-        image: orisSalonSriVijayaPuram,
+        image: ops12,
         name: "Oris Unisex Salon",
         location: "Sri Vijaya Puram",
         isUpcoming: true,
