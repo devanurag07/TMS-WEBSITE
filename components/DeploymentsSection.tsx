@@ -65,7 +65,6 @@ import naturalsNxtKollam from "@/assets/current-operations/naturals-nxt-kollam.j
 import tejBeautyCafeKenya from "@/assets/current-operations/tej-beauty-cafe-kenya.jpeg";
 import naturalsNxtBtmLayout from "@/assets/current-operations/naturals-nxt-btm-layout.jpeg";
 import naturalsNxtTambaram from "@/assets/current-operations/naturals-nxt-tambaram.jpeg";
-import trendzLuxeDimapur from "@/assets/current-operations/trendz-luxe-dimapur.jpeg";
 import ilLussoGreece from "@/assets/current-operations/il-lusso-greece.jpeg";
 import theMostCareGreece from "@/assets/current-operations/the-most-care-greece.jpeg";
 import jSalonAnanthapur from "@/assets/current-operations/j-salon-ananthapur.jpeg";
@@ -471,9 +470,10 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 79,
-        image: trendzLuxeDimapur,
+        image: ops12,
         name: "Trendz Luxe Salon",
         location: "Dimapur",
+        isUpcoming: true,
       },
       {
         id: 80,
