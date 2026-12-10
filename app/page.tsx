@@ -16,7 +16,6 @@ import Footer from "@/components/layout/footer";
 import { HorizontalCarousel } from "@/components/HorizontalCarousel";
 import { useCalendly } from "@/lib/features/calendly/context/CalendlyContext";
 import DarkGradientCircles from "@/components/DarkGradientCircles";
-import { Marquee } from "@/components/ui/marquee";
 import DeploymentsSection from "@/components/DeploymentsSection";
 import CustomerBehaviourSection from "@/components/CustomerBehaviourSection";
 import MirrorImage from "@/assets/mirror_homepage.png";
@@ -189,6 +188,93 @@ function BrandLogoTile({ brand }: { brand: BrandLogo }) {
       <div className="w-[100px] sm:w-[120px] md:w-[160px] h-[56px] sm:h-[70px] md:h-[90px] relative flex items-center justify-center mx-auto shrink-0">
         <Image src={brand.logo} alt={brand.name} fill className="object-contain" />
       </div>
+    </div>
+  );
+}
+
+function usePageSize() {
+  const [size, setSize] = useState(6);
+  useEffect(() => {
+    const compute = () => {
+      const w = window.innerWidth;
+      // columns x 2 rows, matching the tile widths of BrandLogoTile
+      setSize(
+        w >= 1560 ? 12 : w >= 1280 ? 10 : w >= 1024 ? 8 : w >= 768 ? 6 : w >= 640 ? 8 : 6
+      );
+    };
+    compute();
+    window.addEventListener("resize", compute);
+    return () => window.removeEventListener("resize", compute);
+  }, []);
+  return size;
+}
+
+const CAROUSEL_INTERVAL_MS = 5000;
+
+function PagedBrandCarousel({ brands }: { brands: BrandLogo[] }) {
+  const pageSize = usePageSize();
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const pages: BrandLogo[][] = [];
+  for (let i = 0; i < brands.length; i += pageSize) {
+    pages.push(brands.slice(i, i + pageSize));
+  }
+  const pageCount = pages.length;
+
+  useEffect(() => {
+    setPage(0);
+  }, [pageSize]);
+
+  useEffect(() => {
+    if (paused || pageCount <= 1) return;
+    const id = setInterval(
+      () => setPage((p) => (p + 1) % pageCount),
+      CAROUSEL_INTERVAL_MS
+    );
+    return () => clearInterval(id);
+  }, [paused, pageCount, page]);
+
+  const cols = pageSize / 2;
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${page * 100}%)` }}
+        >
+          {pages.map((group, i) => (
+            <div
+              key={i}
+              aria-hidden={i !== page}
+              className="w-full shrink-0 grid gap-4 sm:gap-6 md:gap-10 justify-items-center items-center content-start"
+              style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+            >
+              {group.map((brand) => (
+                <BrandLogoTile key={brand.name} brand={brand} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      {pageCount > 1 && (
+        <div className="flex justify-center gap-1.5 mt-5">
+          {pages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setPage(i)}
+              aria-label={`Show salons page ${i + 1}`}
+              className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
+                i === page ? "bg-teal-950/70" : "bg-teal-950/15"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -611,24 +697,7 @@ export default function Home() {
                 <div className="h-px flex-1 bg-teal-950/10" />
               </div>
               {category.brands === standaloneSalonsIndiaBrands ? (
-                <div className="relative flex flex-col gap-4 md:gap-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-                  {[
-                    category.brands.slice(0, Math.ceil(category.brands.length / 2)),
-                    category.brands.slice(Math.ceil(category.brands.length / 2)),
-                  ].map((row, rowIndex) => (
-                    <Marquee
-                      key={rowIndex}
-                      reverse={rowIndex === 1}
-                      pauseOnHover
-                      repeat={2}
-                      className="p-0 [--duration:45s] [--gap:1rem] sm:[--gap:1.5rem] md:[--gap:3.5rem]"
-                    >
-                      {row.map((brand) => (
-                        <BrandLogoTile key={brand.name} brand={brand} />
-                      ))}
-                    </Marquee>
-                  ))}
-                </div>
+                <PagedBrandCarousel brands={category.brands} />
               ) : (
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:flex md:flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-14">
                   {category.brands.map((brand) => (
