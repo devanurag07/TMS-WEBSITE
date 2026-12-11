@@ -202,15 +202,11 @@ export default function InstagramReelsSection() {
     >
       <section className="w-full md:max-w-[1400px]">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#00A5A5]">
-            Official Instagram Reels · @try_my_style_
-          </p>
-          <h2 className="mt-4 text-4xl md:text-5xl font-semibold leading-tight text-white">
+          <h2 className="text-4xl md:text-5xl font-semibold leading-tight text-white">
             Watch Live AI Demos <span className="text-[#00A5A5]">From Our Instagram</span>
           </h2>
           <p className="mt-5 text-gray-400 leading-relaxed">
-            Real try-ons recorded live on our Smart Mirrors at partner salons. Follow us
-            for daily showroom updates.
+            Real try-ons recorded live on our Smart Mirrors at partner salons.
           </p>
           <a
             href={INSTAGRAM_URL}
