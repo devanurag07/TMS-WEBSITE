@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, X, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 
 type Reel = {
@@ -59,7 +59,7 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
       type="button"
       onClick={onPlay}
       aria-label={`Play reel: ${reel.title}`}
-      className={`group relative shrink-0 snap-center w-[220px] sm:w-[250px] aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A5A5] ${
+      className={`group relative shrink-0 w-[220px] sm:w-[250px] aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A5A5] ${
         reel.featured
           ? "ring-1 ring-[#00A5A5]/50 shadow-[0_0_30px_-6px_rgba(0,165,165,0.45)]"
           : "ring-1 ring-white/10"
@@ -79,16 +79,6 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
 
       {/* gradient for legibility */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
-
-      {/* badge */}
-      <span
-        className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-          reel.featured ? "bg-[#00A5A5] text-white" : "bg-black/60 text-white backdrop-blur"
-        }`}
-      >
-        {reel.featured ? <Star size={10} fill="currentColor" /> : <FaInstagram size={11} />}
-        {reel.badge}
-      </span>
 
       {/* small play hint */}
       <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors group-hover:bg-[#00A5A5]">
@@ -156,28 +146,52 @@ function ReelModal({ reel, onClose }: { reel: Reel; onClose: () => void }) {
   );
 }
 
+// Pixels per frame the row drifts; content moves left → right.
+const AUTO_SCROLL_SPEED = 0.5;
+// How long the row waits after a touch / arrow click before drifting again.
+const RESUME_DELAY_MS = 2500;
+
 export default function InstagramReelsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Reel | null>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
+  const hoverRef = useRef(false);
+  const holdUntilRef = useRef(0);
+  const activeRef = useRef(false);
+  activeRef.current = active !== null;
 
-  const updateArrows = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  const hold = useCallback(() => {
+    holdUntilRef.current = performance.now() + RESUME_DELAY_MS;
   }, []);
 
+  // The reels are rendered twice so the row can loop without a visible jump.
   useEffect(() => {
-    updateArrows();
-    window.addEventListener("resize", updateArrows);
-    return () => window.removeEventListener("resize", updateArrows);
-  }, [updateArrows]);
+    const el = trackRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let pos = el.scrollWidth / 2;
+    el.scrollLeft = pos;
+    let frame: number;
+
+    const tick = (now: number) => {
+      const half = el.scrollWidth / 2;
+      // pick up any manual scroll (swipe, arrows)
+      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+      const paused = hoverRef.current || activeRef.current || now < holdUntilRef.current;
+      if (!paused) pos -= AUTO_SCROLL_SPEED;
+      if (pos <= 0) pos += half;
+      else if (pos >= half * 2 - el.clientWidth) pos -= half;
+      if (Math.abs(el.scrollLeft - pos) > 0.1) el.scrollLeft = pos;
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const scrollBy = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
+    hold();
     el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
@@ -209,8 +223,7 @@ export default function InstagramReelsSection() {
         </div>
 
         <div className="relative mt-14">
-          {canPrev && (
-            <button
+          <button
               type="button"
               onClick={() => scrollBy(-1)}
               aria-label="Previous reels"
@@ -218,23 +231,22 @@ export default function InstagramReelsSection() {
             >
               <ChevronLeft size={22} />
             </button>
-          )}
 
           <div
             ref={trackRef}
-            onScroll={updateArrows}
-            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            onMouseEnter={() => (hoverRef.current = true)}
+            onMouseLeave={() => (hoverRef.current = false)}
+            onTouchStart={hold}
+            onTouchMove={hold}
+            onWheel={hold}
+            className="flex gap-5 overflow-x-auto py-4 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {/* spacers center the row when it doesn't overflow */}
-            <div className="shrink-0 grow" aria-hidden />
-            {reels.map((reel) => (
-              <ReelCard key={reel.id} reel={reel} onPlay={() => setActive(reel)} />
+            {[...reels, ...reels].map((reel, i) => (
+              <ReelCard key={`${reel.id}-${i}`} reel={reel} onPlay={() => setActive(reel)} />
             ))}
-            <div className="shrink-0 grow" aria-hidden />
           </div>
 
-          {canNext && (
-            <button
+          <button
               type="button"
               onClick={() => scrollBy(1)}
               aria-label="Next reels"
@@ -242,7 +254,6 @@ export default function InstagramReelsSection() {
             >
               <ChevronRight size={22} />
             </button>
-          )}
         </div>
       </section>
 

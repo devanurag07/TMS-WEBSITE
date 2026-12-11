@@ -74,6 +74,8 @@ import page3Kochi from "@/assets/current-operations/page3-kochi.jpeg";
 import headzoneHaridwar from "@/assets/current-operations/headzone-haridwar.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
+// On phones, show 3 cards and use the 4th slot for "Show more".
+const MOBILE_PREVIEW_COUNT = 3;
 
 type DeploymentItem = {
   id: number;
@@ -555,17 +557,32 @@ function ExpandableGrid({
 }) {
   const [expanded, setExpanded] = useState(false);
   const sortedItems = sortDeployments(items);
-  const hasMore = sortedItems.length > PREVIEW_COUNT;
-  const visible = expanded ? sortedItems : sortedItems.slice(0, PREVIEW_COUNT);
+  const hasMoreDesktop = sortedItems.length > PREVIEW_COUNT;
+  const hasMoreMobile = sortedItems.length > MOBILE_PREVIEW_COUNT;
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-8 gap-6">
-      {visible.map((item) => renderItem(item))}
-      {hasMore && (
-        <ShowMoreCard
-          expanded={expanded}
-          onClick={() => setExpanded((v) => !v)}
-        />
+      {sortedItems.map((item, index) => {
+        const hiddenOnMobile = !expanded && index >= MOBILE_PREVIEW_COUNT;
+        const hiddenOnDesktop = !expanded && index >= PREVIEW_COUNT;
+        const className = hiddenOnDesktop
+          ? "hidden"
+          : hiddenOnMobile
+            ? "hidden md:contents"
+            : "contents";
+        return (
+          <div key={`${item.id}-${item.name}-${item.location}`} className={className}>
+            {renderItem(item)}
+          </div>
+        );
+      })}
+      {hasMoreMobile && (
+        <div className={hasMoreDesktop ? "contents" : "contents md:hidden"}>
+          <ShowMoreCard
+            expanded={expanded}
+            onClick={() => setExpanded((v) => !v)}
+          />
+        </div>
       )}
     </div>
   );
