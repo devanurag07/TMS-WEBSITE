@@ -109,7 +109,7 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [72.5714, 23.0225],
     labelOffset: { x: -12, y: 4 },
     anchor: "end",
-    count: 2,
+    count: 3,
   },
   {
     name: "Bhavnagar",
@@ -277,6 +277,13 @@ const operationalMarkers: MapMarker[] = [
 
 const upcomingMarkers: MapMarker[] = [
   {
+    name: "Varanasi",
+    coordinates: [82.9739, 25.3176],
+    labelOffset: { x: 12, y: 4 },
+    anchor: "start",
+    count: 1,
+  },
+  {
     name: "Pathankot",
     coordinates: [75.6421, 32.2643],
     labelOffset: { x: 12, y: 4 },
@@ -352,6 +359,7 @@ const zoneConfigs: {
       "Jaipur",
       "Haridwar",
       "Pathankot",
+      "Varanasi",
     ],
   },
   {

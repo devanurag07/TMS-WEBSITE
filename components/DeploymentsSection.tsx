@@ -62,6 +62,8 @@ import airaSalonMangalore from "@/assets/current-operations/aira-salon-mangalore
 import amiroSalonSurat from "@/assets/current-operations/amiro-salon-surat.jpeg";
 import sigmaDisplayPune from "@/assets/current-operations/sigma-display-pune.jpeg";
 import naturalsNxtKollam from "@/assets/current-operations/naturals-nxt-kollam.jpeg";
+import trendzLuxeDimapur from "@/assets/current-operations/trendz-luxe-dimapur.jpeg";
+import lsSalonAcademyAhmedabad from "@/assets/current-operations/ls-salon-academy-ahmedabad.jpeg";
 import tejBeautyCafeKenya from "@/assets/current-operations/tej-beauty-cafe-kenya.jpeg";
 import naturalsNxtBtmLayout from "@/assets/current-operations/naturals-nxt-btm-layout.jpeg";
 import naturalsNxtTambaram from "@/assets/current-operations/naturals-nxt-tambaram.jpeg";
@@ -224,6 +226,13 @@ const domesticRegions: DeploymentRegion[] = [
         location: "Pathankot",
         isUpcoming: true,
       },
+      {
+        id: 85,
+        image: ops12,
+        name: "24 Society",
+        location: "Varanasi",
+        isUpcoming: true,
+      },
     ],
   },
   {
@@ -379,6 +388,12 @@ const domesticRegions: DeploymentRegion[] = [
         name: "La Nova Salon",
         location: "Ahmedabad",
       },
+      {
+        id: 84,
+        image: lsSalonAcademyAhmedabad,
+        name: "LS Salon Academy",
+        location: "Ahmedabad",
+      },
       { id: 14, image: hipsterSalon, name: "Hipster Salon", location: "Thane" },
       {
         id: 18,
@@ -470,10 +485,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 79,
-        image: ops12,
+        image: trendzLuxeDimapur,
         name: "Trendz Luxe Salon",
         location: "Dimapur",
-        isUpcoming: true,
       },
       {
         id: 80,

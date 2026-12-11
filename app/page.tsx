@@ -13,10 +13,10 @@ import faqData from "../assets/json/TryMyStyle_FAQ.json";
 import { Typography } from "@/components/typography/typography";
 import { Navbar } from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import { HorizontalCarousel } from "@/components/HorizontalCarousel";
 import { useCalendly } from "@/lib/features/calendly/context/CalendlyContext";
 import DarkGradientCircles from "@/components/DarkGradientCircles";
 import DeploymentsSection from "@/components/DeploymentsSection";
+import InstagramReelsSection from "@/components/InstagramReelsSection";
 import CustomerBehaviourSection from "@/components/CustomerBehaviourSection";
 import MirrorImage from "@/assets/mirror_homepage.png";
 import { partnerVisits } from "@/data/partner-visits";
@@ -44,6 +44,7 @@ import logoPlaySalon from "@/assets/clients-logos/salon-chains-india/PLAY SALON.
 import logoTheArtistSalon from "@/assets/clients-logos/salon-chains-india/THE ARTIST SALON.png";
 import logoPortfolioSalon from "@/assets/clients-logos/salon-chains-india/PORTFOLIO SALON.jpeg";
 import logoJawedHabib from "@/assets/clients-logos/salon-chains-india/JAWED-HABIB.png";
+import logo24Society from "@/assets/clients-logos/salon-chains-india/24 SOCIETY.png";
 import logoDelnaazSalon from "@/assets/clients-logos/standalone-salons-india/DELNAAZ.png";
 
 // Client logos - Partners
@@ -124,6 +125,7 @@ const internationalBrands: BrandLogo[] = [
 ];
 
 const salonChainsIndiaBrands: BrandLogo[] = [
+  { name: "24 Society", logo: logo24Society },
   { name: "Cut & Style", logo: logoCutAndStyle },
   { name: "Florian Hurel", logo: logoFlorianHurel },
   { name: "Hair Masters", logo: logoHairMasters },
@@ -295,18 +297,11 @@ const sections = [
   { id: "on-ground", color: "white" as const },
   { id: "deployments", color: "teal-950" as const },
   { id: "benefits", color: "white" as const },
-  { id: "features", color: "teal-950" as const },
   { id: "comparison", color: "teal-950" as const },
   { id: "faq", color: "white" as const },
   { id: "contact", color: "teal-950" as const },
   { id: "cta", color: "white" as const },
 ];
-
-type GifData = {
-  url: string;
-  alt: string;
-  text: string;
-};
 
 const VISITS_PREVIEW_COUNT = 4;
 
@@ -418,7 +413,6 @@ const HEARD_ABOUT_OPTIONS = [
 export default function Home() {
   const [activeSection, setActiveSection] = useState(sections[0].id);
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
-  const [activeGifIndex, setActiveGifIndex] = useState(0);
   const { openCalendly } = useCalendly();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -460,24 +454,6 @@ export default function Home() {
     errors[field] ? (
       <p role="alert" className="mt-1 text-sm text-red-600">{errors[field]}</p>
     ) : null;
-
-  const gifs: GifData[] = [
-    {
-      url: "/gifs/first1.mp4",
-      alt: "Smart Mirror Demo 1",
-      text: "Sleek Design",
-    },
-    {
-      url: "/gifs/first2.mp4",
-      alt: "Smart Mirror Demo 2",
-      text: "Dual-function",
-    },
-    {
-      url: "/gifs/first3.mp4",
-      alt: "Smart Mirror Demo 3",
-      text: "New age consultation",
-    },
-  ];
 
   const sendContactUsEmail = async (
     name: string,
@@ -528,14 +504,6 @@ export default function Home() {
       setIsSubmitting(false);
     }
   };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setActiveGifIndex((prev) => (prev + 1) % gifs.length);
-    }, 5000); // Adjust timing as needed (3000ms = 3s)
-
-    return () => clearTimeout(timer);
-  }, [activeGifIndex]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -716,95 +684,7 @@ export default function Home() {
 
       <OnGroundVisitsSection />
       <DeploymentsSection />
-
-
-      <div
-        id="features"
-        className="section-1 overflow-hidden 2 w-full flex justify-center items-center bg-black flex-col min-h-screen relative  px-4 md:px-20"
-      >
-
-        <DarkGradientCircles overflowHidden={false} />
-
-        {/* Rest of your existing hero content with improved styling */}
-        <div className="w-[90%] md:max-w-[1400px] w-full mt-20 mb-20 z-[1000]">
-          <div className="w-full">
-            <div className="mb-20">
-              <Typography variant="subheading" className="text-white">
-                SMARTER SALONS
-              </Typography>
-              <Typography variant="h1" className="text-white">
-                Style Made Simple.
-              </Typography>
-
-              <Typography
-                variant="content"
-                className="text-white max-w-[600px]"
-              >
-                Transform the way you explore and perfect your look. With
-                intuitive features designed to make styling effortless.
-              </Typography>
-            </div>
-
-            {/* Mirror displays with enhanced shadows and effects */}
-            <div className="gap-8 justify-center items-center hidden md:flex">
-              {gifs.map((gif, index) => (
-                <div
-                  key={index}
-                  className={`relative z-[1] transition-opacity duration-500 ${index === activeGifIndex ? "opacity-100" : "opacity-40"
-                    }`}
-                >
-                  <video
-                    src={gif.url}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className={`${index === activeGifIndex ? "w-[24rem]" : "w-[18rem]"
-                      } h-full rounded-3xl shadow-lg object-cover`}
-                  />
-
-                  <Typography
-                    variant="subheading"
-                    className={`word absolute bottom-5 left-1/2 -translate-x-1/2 text-white w-full text-center text-2xl font-semibold ${index === activeGifIndex ? "opacity-100" : "opacity-0"
-                      }`}
-                  >
-                    {gif.text}
-                  </Typography>
-                  <div className="absolute inset-0 bg-[#00A5A5]/20 rounded-3xl" />
-                </div>
-              ))}
-            </div>
-
-            <HorizontalCarousel className="md:hidden" color="teal-950">
-              {gifs.map((gif, index) => (
-                <div
-                  key={index}
-                  className={`flex items-center justify-center transition-opacity duration-500 ${index === activeGifIndex ? "opacity-100" : "opacity-100"
-                    }`}
-                >
-                  <div className="relative">
-                    <video
-                      src={gif.url}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-[18rem] h-full rounded-3xl shadow-lg object-cover"
-                    />
-                    <div className="absolute inset-0 bg-[#00A5A5]/20 rounded-3xl" />
-                    <Typography
-                      variant="subheading"
-                      className="text-white font-semibold absolute bottom-5 left-1/2 -translate-x-1/2"
-                    >
-                      {gif.text}
-                    </Typography>
-                  </div>
-                </div>
-              ))}
-            </HorizontalCarousel>
-          </div>
-        </div>
-      </div>
+      <InstagramReelsSection />
 
       <div
         id="faq"
