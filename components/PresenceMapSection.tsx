@@ -102,7 +102,7 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [73.8567, 18.5204],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
-    count: 3,
+    count: 4,
   },
   {
     name: "Ahmedabad",
@@ -151,7 +151,7 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [78.4867, 17.385],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
-    count: 1,
+    count: 2,
   },
   {
     name: "Nashik",
@@ -273,19 +273,33 @@ const operationalMarkers: MapMarker[] = [
     anchor: "start",
     count: 1,
   },
+  {
+    name: "Pathankot",
+    coordinates: [75.6421, 32.2643],
+    labelOffset: { x: 12, y: 4 },
+    anchor: "start",
+    count: 1,
+  },
 ];
 
 const upcomingMarkers: MapMarker[] = [
   {
-    name: "Varanasi",
-    coordinates: [82.9739, 25.3176],
+    name: "Kanniyakumari",
+    coordinates: [77.5385, 8.0883],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
     count: 1,
   },
   {
-    name: "Pathankot",
-    coordinates: [75.6421, 32.2643],
+    name: "Kolhapur",
+    coordinates: [74.2433, 16.705],
+    labelOffset: { x: 12, y: 4 },
+    anchor: "start",
+    count: 1,
+  },
+  {
+    name: "Varanasi",
+    coordinates: [82.9739, 25.3176],
     labelOffset: { x: 12, y: 4 },
     anchor: "start",
     count: 1,
@@ -376,6 +390,7 @@ const zoneConfigs: {
       "Surat",
       "Nashik",
       "Sambhajinagar",
+      "Kolhapur",
       "Mumbai",
       "Thane",
       "Pune",
@@ -416,6 +431,7 @@ const zoneConfigs: {
       "Kollam",
       "Attingal",
       "Tirunelveli",
+      "Kanniyakumari",
     ],
   },
 ];

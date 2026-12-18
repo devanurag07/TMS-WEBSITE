@@ -72,6 +72,7 @@ import theMostCareGreece from "@/assets/current-operations/the-most-care-greece.
 import jSalonAnanthapur from "@/assets/current-operations/j-salon-ananthapur.jpeg";
 import page3Kochi from "@/assets/current-operations/page3-kochi.jpeg";
 import headzoneHaridwar from "@/assets/current-operations/headzone-haridwar.jpeg";
+import hoorSalonPathankot from "@/assets/current-operations/hoor-salon-pathankot-mirror.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
 // On phones, show 3 cards and use the 4th slot for "Show more".
@@ -223,10 +224,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 82,
-        image: ops12,
+        image: hoorSalonPathankot,
         name: "Hoor Salon",
         location: "Pathankot",
-        isUpcoming: true,
       },
       {
         id: 85,
@@ -365,6 +365,20 @@ const domesticRegions: DeploymentRegion[] = [
         name: "Naturals NXT",
         location: "Tambaram, Chennai",
       },
+      {
+        id: 87,
+        image: ops12,
+        name: "Unique Hair Stylish Salon",
+        location: "Kanniyakumari",
+        isUpcoming: true,
+      },
+      {
+        id: 89,
+        image: ops12,
+        name: "Naturals",
+        location: "Hyderabad",
+        isUpcoming: true,
+      },
     ],
   },
   {
@@ -446,6 +460,20 @@ const domesticRegions: DeploymentRegion[] = [
         image: amiroSalonSurat,
         name: "Amiro Salon",
         location: "Surat",
+      },
+      {
+        id: 86,
+        image: ops12,
+        name: "Adarsha Salon",
+        location: "Kolhapur",
+        isUpcoming: true,
+      },
+      {
+        id: 88,
+        image: ops12,
+        name: "Naturals",
+        location: "Pune",
+        isUpcoming: true,
       },
     ],
   },
