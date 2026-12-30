@@ -25,6 +25,7 @@ import { MapPin, Calendar, ChevronDown } from "lucide-react";
 // Client logos - International
 import logoMaletti from "@/assets/clients-logos/international/MALETTI.png";
 import logoDivaLounge from "@/assets/clients-logos/international/DIVA LOUNGE.png";
+import logoElektra from "@/assets/clients-logos/international/ELEKTRA.jpeg";
 import logoFrancisBeauty from "@/assets/clients-logos/international/FRANCIS SALON.jpeg";
 import logoKteis from "@/assets/clients-logos/international/kteis-logo.png";
 import logoTej from "@/assets/clients-logos/international/TEJ WHITE.png";
@@ -64,6 +65,7 @@ import logoTheLittleHairSalon from "@/assets/clients-logos/standalone-salons-ind
 import logoAndhamSalon from "@/assets/clients-logos/standalone-salons-india/ANDHAM SALON.png";
 import logoAkshGlamStudio from "@/assets/clients-logos/standalone-salons-india/AKSH GLAM STUDIO.png";
 import logoLaNova from "@/assets/clients-logos/standalone-salons-india/LA NOVA.png";
+import logoAthma from "@/assets/clients-logos/standalone-salons-india/ATHMA.png";
 import logoAureSalon from "@/assets/clients-logos/standalone-salons-india/AURE SALON.png";
 import logoRajuls from "@/assets/clients-logos/standalone-salons-india/RAJULS.jpeg";
 import logoOrum from "@/assets/clients-logos/salon-chains-india/orum.png";
@@ -76,6 +78,7 @@ import logoBeSpoke from "@/assets/clients-logos/standalone-salons-india/BESPOKE.
 import logoFawn from "@/assets/clients-logos/standalone-salons-india/FAWN.jpeg";
 import logoSvsdm from "@/assets/clients-logos/standalone-salons-india/SVSDM.png";
 import logoWings from "@/assets/clients-logos/standalone-salons-india/WINGS.jpeg";
+import logoBenAndBens from "@/assets/clients-logos/standalone-salons-india/BEN-AND-BENS.jpeg";
 import logoBlowout from "@/assets/clients-logos/standalone-salons-india/BLOWOUT.png";
 
 import logoDcube from "@/assets/clients-logos/standalone-salons-india/dcube.png";
@@ -116,6 +119,7 @@ type BrandLogo = { name: string; logo: typeof logoMaletti };
 
 const internationalBrands: BrandLogo[] = [
   { name: "Diva Lounge", logo: logoDivaLounge },
+  { name: "Elektra Beauty Room", logo: logoElektra },
   { name: "Francis Beauty", logo: logoFrancisBeauty },
   { name: "Il Lusso Salon", logo: logoIlLusso },
   { name: "KTEIS", logo: logoKteis },
@@ -148,8 +152,10 @@ const standaloneSalonsIndiaBrands: BrandLogo[] = [
   { name: "Aksh Glam Studio", logo: logoAkshGlamStudio },
   { name: "Amiro Salon", logo: logoAmiroSalon },
   { name: "Andham Salon", logo: logoAndhamSalon },
+  { name: "Athma Salon", logo: logoAthma },
   { name: "Aure Salon", logo: logoAureSalon },
   { name: "Be Spoke", logo: logoBeSpoke },
+  { name: "Ben & Bens", logo: logoBenAndBens },
   { name: "Blowout", logo: logoBlowout },
   { name: "CLNZ", logo: logoClnz },
   { name: "DCUBE", logo: logoDcube },

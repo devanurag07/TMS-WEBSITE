@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Typography } from "@/components/typography/typography";
 
@@ -111,6 +111,16 @@ const pilotDeployments: DeploymentItem[] = [
   { id: 5, image: pilot5, name: "LOOKS Salon", location: "Delhi" },
 ];
 
+// code matches the flag file in public/flags
+const internationalCountries = [
+  { name: "Italy", code: "it" },
+  { name: "Greece", code: "gr" },
+  { name: "Qatar", code: "qa" },
+  { name: "Kuwait", code: "kw" },
+  { name: "Kenya", code: "ke" },
+  { name: "UAE", code: "ae" },
+];
+
 const internationalOperations: DeploymentItem[] = [
   {
     id: 11,
@@ -154,6 +164,13 @@ const internationalOperations: DeploymentItem[] = [
     image: theMostCareGreece,
     name: "The Most Care",
     location: "Greece",
+  },
+  {
+    id: 91,
+    image: ops12,
+    name: "Elektra Beauty Room",
+    location: "Greece",
+    isUpcoming: true,
   },
 ];
 
@@ -377,6 +394,27 @@ const domesticRegions: DeploymentRegion[] = [
         image: ops12,
         name: "Naturals",
         location: "Hyderabad",
+        isUpcoming: true,
+      },
+      {
+        id: 92,
+        image: ops12,
+        name: "Athma Salon",
+        location: "Hyderabad",
+        isUpcoming: true,
+      },
+      {
+        id: 93,
+        image: ops12,
+        name: "Naturals NXT",
+        location: "Bengaluru",
+        isUpcoming: true,
+      },
+      {
+        id: 94,
+        image: ops12,
+        name: "Ben & Bens",
+        location: "Iritty",
         isUpcoming: true,
       },
     ],
@@ -639,13 +677,23 @@ const DeploymentsSection = () => {
 
           <div className="mb-12">
             <Typography className="text-teal-800 mb-6" variant="content">
-              {formatRegionHeading("International", [
-                "Italy",
-                "Qatar",
-                "Kuwait",
-                "Greece",
-                "Kenya",
-              ])}
+              International — (
+              {internationalCountries.map(({ name, code }, index) => (
+                <Fragment key={code}>
+                  {index > 0 && ", "}
+                  <span className="whitespace-nowrap">
+                    <Image
+                      src={`/flags/${code}.svg`}
+                      alt=""
+                      width={20}
+                      height={15}
+                      className="inline-block align-[-0.1em] mr-1.5 rounded-[2px] ring-1 ring-black/10"
+                    />
+                    {name}
+                  </span>
+                </Fragment>
+              ))}
+              )
             </Typography>
             <ExpandableGrid
               items={internationalOperations}

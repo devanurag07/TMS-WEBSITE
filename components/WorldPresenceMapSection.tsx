@@ -24,7 +24,10 @@ type MapMarker = {
 };
 
 const HIGHLIGHTED_COUNTRIES = new Set(["Italy", "Qatar", "Kuwait", "Greece", "Kenya"]);
-const UPCOMING_COUNTRIES = new Set<string>(["Israel"]);
+const UPCOMING_COUNTRIES = new Set<string>([
+  "Israel",
+  "United Arab Emirates",
+]);
 
 const operationalCountryMarkers: MapMarker[] = [
   {
@@ -36,7 +39,7 @@ const operationalCountryMarkers: MapMarker[] = [
   {
     name: "Qatar",
     coordinates: [51.1839, 25.3548],
-    labelOffset: { x: 12, y: 4 },
+    labelOffset: { x: 12, y: 0 },
     anchor: "start",
   },
   {
@@ -65,6 +68,12 @@ const upcomingCountryMarkers: MapMarker[] = [
     coordinates: [34.8516, 31.0461],
     labelOffset: { x: -12, y: 4 },
     anchor: "end",
+  },
+  {
+    name: "UAE",
+    coordinates: [54.3, 23.4],
+    labelOffset: { x: 12, y: 12 },
+    anchor: "start",
   },
 ];
 

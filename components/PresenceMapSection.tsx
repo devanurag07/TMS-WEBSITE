@@ -53,14 +53,14 @@ const operationalMarkers: MapMarker[] = [
     coordinates: [77.5946, 12.9716],
     labelOffset: { x: 0, y: -30 },
     anchor: "middle",
-    count: 5,
+    count: 6,
   },
   {
     name: "Mumbai",
     coordinates: [72.8777, 19.076],
     labelOffset: { x: -12, y: 4 },
     anchor: "end",
-    count: 4,
+    count: 5,
   },
   {
     name: "Kochi",
@@ -284,6 +284,13 @@ const operationalMarkers: MapMarker[] = [
 
 const upcomingMarkers: MapMarker[] = [
   {
+    name: "Iritty",
+    coordinates: [75.6696, 11.9836],
+    labelOffset: { x: 12, y: 4 },
+    anchor: "start",
+    count: 1,
+  },
+  {
     name: "Kanniyakumari",
     coordinates: [77.5385, 8.0883],
     labelOffset: { x: 12, y: 4 },
@@ -424,6 +431,7 @@ const zoneConfigs: {
       "Mangalore",
       "Chennai",
       "Coimbatore",
+      "Iritty",
       "Vadakara",
       "Kozhikode",
       "Chalakudy",
