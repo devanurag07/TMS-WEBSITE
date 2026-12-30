@@ -73,6 +73,7 @@ import jSalonAnanthapur from "@/assets/current-operations/j-salon-ananthapur.jpe
 import page3Kochi from "@/assets/current-operations/page3-kochi.jpeg";
 import headzoneHaridwar from "@/assets/current-operations/headzone-haridwar.jpeg";
 import hoorSalonPathankot from "@/assets/current-operations/hoor-salon-pathankot-mirror.jpeg";
+import luxeLotusKozhikode from "@/assets/current-operations/luxe-lotus-kozhikode.jpeg";
 //comment
 const PREVIEW_COUNT = 7;
 // On phones, show 3 cards and use the 4th slot for "Show more".
@@ -341,10 +342,9 @@ const domesticRegions: DeploymentRegion[] = [
       },
       {
         id: 77,
-        image: ops12,
+        image: luxeLotusKozhikode,
         name: "Luxe Lotus",
         location: "Kozhikode",
-        isUpcoming: true,
       },
       {
         id: 68,
