@@ -1,4 +1,4 @@
-/** What the /health page checks, from the mirror's browser and from this website's server. */
+/** What the /health page checks, from the mirror's browser and from this website's server. The page shows labels, never addresses. */
 export interface Target {
   id: string;
   label: string;
@@ -17,13 +17,13 @@ export const APPS: Target[] = [
 
 export const FILES: Target[] = [
   { id: "cdn", label: "Pictures and videos", host: "cdn.trymystyle.com", path: "/" },
-  { id: "pullzone", label: "Pictures and videos (Bunny)", host: "trymystyle-pullzone.b-cdn.net", path: "/" },
+  { id: "pullzone", label: "Pictures and videos 2", host: "trymystyle-pullzone.b-cdn.net", path: "/" },
   { id: "utfs", label: "Uploaded files", host: "utfs.io", path: "/" },
 ];
 
 export const BACKENDS: Target[] = [
-  { id: "api-in", label: "Backend (.co.in)", host: "api.trymystyle.co.in", path: "/api/testing/health" },
-  { id: "api-com", label: "Backend (.com)", host: "api.trymystyle.com", path: "/api/testing/health" },
+  { id: "api-in", label: "Main backend", host: "api.trymystyle.co.in", path: "/api/testing/health" },
+  { id: "api-com", label: "Second backend", host: "api.trymystyle.com", path: "/api/testing/health" },
 ];
 
 export const HOSTS: Target[] = [...APPS, ...BACKENDS, ...FILES];
@@ -59,7 +59,6 @@ export interface ServerResult {
   status: number | null;
   ms: number;
   error: string;
-  addresses: string[];
   /** Days until the security certificate runs out. */
   certDays: number | null;
 }

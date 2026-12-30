@@ -1,4 +1,3 @@
-import { lookup } from "node:dns/promises";
 import { connect } from "node:tls";
 import { NextResponse } from "next/server";
 
@@ -32,10 +31,6 @@ async function check(target: Target): Promise<ServerResult> {
   const { id, host } = target;
   // Apps: open the real first page, so a removed or broken app doesn't count as working.
   const path = APPS.includes(target) ? "/" : target.path;
-  const addresses = lookup(host, { all: true }).then(
-    (all) => all.map((a) => a.address),
-    () => []
-  );
   const cert = certDays(host);
   const started = Date.now();
   let status: number | null = null;
@@ -50,7 +45,7 @@ async function check(target: Target): Promise<ServerResult> {
     error = err.name === "TimeoutError" ? "No answer in time" : err.cause?.code || err.message;
   }
   const ms = Date.now() - started;
-  return { id, ok: status !== null && status < 500 && status !== 404, status, ms, error, addresses: await addresses, certDays: await cert };
+  return { id, ok: status !== null && status < 500 && status !== 404, status, ms, error, certDays: await cert };
 }
 
 export async function GET() {

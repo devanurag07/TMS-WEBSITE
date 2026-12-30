@@ -239,10 +239,10 @@ function HostTable({ title, targets, results, running }: { title: string; target
         <table className="w-full min-w-[640px] border-collapse">
           <thead>
             <tr className="border-b border-neutral-300">
-              <th className={TH}>Address</th>
+              <th className={TH}>Name</th>
               <th className={TH}>From this mirror</th>
               <th className={TH}>From our server</th>
-              <th className={TH}>DNS address</th>
+              <th className={TH}>DNS record</th>
             </tr>
           </thead>
           <tbody>
@@ -252,10 +252,7 @@ function HostTable({ title, targets, results, running }: { title: string; target
               const s = results.server?.results.find((x) => x.id === t.id);
               return (
                 <tr key={t.id} className="border-b border-neutral-200">
-                  <td className={TD}>
-                    <span className="font-medium">{t.label}</span>
-                    <span className="block break-all text-base text-neutral-600">{t.host}</span>
-                  </td>
+                  <td className={`${TD} font-medium`}>{t.label}</td>
                   <td className={TD}>
                     <Mark state={probeState(p)} />
                     <span className="block text-base tabular-nums text-neutral-600">{probeText(p)}</span>
@@ -264,7 +261,7 @@ function HostTable({ title, targets, results, running }: { title: string; target
                     {s ? <Mark state={s.ok ? "ok" : "fail"} /> : <span className="text-neutral-500">{running ? "Checking" : "Unknown"}</span>}
                     {s && <span className="block text-base tabular-nums text-neutral-600">{s.ok ? seconds(s.ms) : s.error || `error ${s.status}`}</span>}
                   </td>
-                  <td className={`${TD} text-base tabular-nums`}>{!d ? "…" : d.exists === null ? "could not ask" : d.exists ? d.addresses.map((a) => <span key={a} className="block">{a}</span>) : <span className="font-medium text-red-700">none</span>}</td>
+                  <td className={`${TD} text-base tabular-nums`}>{!d ? "…" : d.exists === null ? "could not ask" : d.exists ? "found" : <span className="font-medium text-red-700">none</span>}</td>
                 </tr>
               );
             })}
@@ -285,7 +282,7 @@ function RouteTable({ results }: { results: Results }) {
               <th className={TH}>Feature</th>
               {BACKENDS.map((b) => (
                 <th key={b.id} className={TH}>
-                  {b.host}
+                  {b.label}
                 </th>
               ))}
             </tr>
@@ -387,7 +384,7 @@ function report(r: Results, facts: Fact[], problems: Problem[], at: Date | null)
   const host = (t: Target) => {
     const s = r.server?.results.find((x) => x.id === t.id);
     const d = r.dns[t.id];
-    return `${MARK[probeState(r.probes[t.id])].text} ${t.host}: mirror ${probeText(r.probes[t.id])}; server ${s ? (s.ok ? seconds(s.ms) : s.error || `error ${s.status}`) : "unknown"}; DNS ${d?.addresses.join(" ") || (d?.exists === false ? "none" : "unknown")}; certificate ${s?.certDays ?? "?"} days`;
+    return `${MARK[probeState(r.probes[t.id])].text} ${t.label}: mirror ${probeText(r.probes[t.id])}; server ${s ? (s.ok ? seconds(s.ms) : s.error || `error ${s.status}`) : "unknown"}; DNS ${d?.exists ? "found" : d?.exists === false ? "none" : "unknown"}; certificate ${s?.certDays ?? "?"} days`;
   };
   return [
     `Mirror health check, ${at?.toLocaleString() ?? ""}`,
@@ -399,7 +396,7 @@ function report(r: Results, facts: Fact[], problems: Problem[], at: Date | null)
     ...BACKENDS.flatMap((b) =>
       API_ROUTES.map((route) => {
         const p = r.routes[b.id + route.path];
-        return `${MARK[probeState(p, apiAnswerOk)].text} ${route.label} (${b.host}): ${probeText(p)}, status ${p?.status ?? "none"}`;
+        return `${MARK[probeState(p, apiAnswerOk)].text} ${route.label} (${b.label}): ${probeText(p)}, status ${p?.status ?? "none"}`;
       })
     ),
     "",

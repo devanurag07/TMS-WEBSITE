@@ -60,7 +60,7 @@ export function findProblems(r: Results): Problem[] {
   if (noAddress.length)
     problems.push({
       serious: true,
-      title: `${names(noAddress.map((h) => h.host))} has no DNS address`,
+      title: `${names(noAddress.map((h) => h.label))} has no DNS address`,
       advice: "Public DNS doesn't know this name, so no mirror can open it. Check the domain's DNS records and that the domain hasn't expired.",
     });
   if (downForAll.length)
@@ -108,7 +108,7 @@ export function findProblems(r: Results): Problem[] {
   if (expiring.length)
     problems.push({
       serious: expiring.some((s) => (s.certDays as number) < 0),
-      title: `Security certificate runs out soon: ${names(expiring.map((s) => HOSTS.find((h) => h.id === s.id)?.host ?? s.id))}`,
+      title: `Security certificate runs out soon: ${names(expiring.map((s) => HOSTS.find((h) => h.id === s.id)?.label ?? s.id))}`,
       advice: "Once it runs out, no mirror can open the address. The technical team has to renew it.",
     });
   if (r.chrome !== null && r.chrome < OLD_CHROME)

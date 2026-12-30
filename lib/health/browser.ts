@@ -36,7 +36,6 @@ export async function probe(host: string, path: string, readable: boolean): Prom
 export interface Dns {
   /** null = could not ask. */
   exists: boolean | null;
-  addresses: string[];
 }
 
 /** What public DNS (Google) says. Asked by number first, so it works even when the mirror's own DNS doesn't. */
@@ -44,14 +43,13 @@ export async function publicDns(host: string): Promise<Dns> {
   for (const server of ["https://8.8.8.8/resolve", "https://dns.google/resolve"]) {
     try {
       const body = await timedFetch(`${server}?name=${host}&type=A`, {}, (res) => res.json(), 5000);
-      const answers: { type: number; data: string }[] = body.Answer ?? [];
-      const addresses = answers.filter((a) => a.type === 1).map((a) => a.data);
-      return { exists: addresses.length > 0, addresses };
+      const answers: { type: number }[] = body.Answer ?? [];
+      return { exists: answers.some((a) => a.type === 1) };
     } catch {
       // try the next one
     }
   }
-  return { exists: null, addresses: [] };
+  return { exists: null };
 }
 
 /** Several small requests in a row: how many get lost, and how even the connection is. */
