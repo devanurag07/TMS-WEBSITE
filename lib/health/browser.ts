@@ -116,16 +116,11 @@ export async function connectionTrace(): Promise<Record<string, string>> {
   return {};
 }
 
-/** Which DNS server the mirror really uses: a test service sees who asked for its address. */
-export async function dnsServerInUse(): Promise<string> {
-  try {
-    // A new name every time, so the lookup is never answered from a cache.
-    const name = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
-    const body = await timedFetch(`https://${name}.test.nextdns.io/`, {}, (res) => res.json(), 6000);
-    return typeof body.resolver === "string" ? body.resolver : "";
-  } catch {
-    return "";
-  }
+/** Can the mirror's own DNS look up a name nobody has asked for before? (Known names may come from its memory.) */
+export async function ownDns(): Promise<string> {
+  const name = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  const p = await probe(`${name}.test.nextdns.io`, "/", false);
+  return p.reached ? `works, new name opened in ${p.ms} ms` : "could NOT look up a new name";
 }
 
 export type Fact = [name: string, value: string];

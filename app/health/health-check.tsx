@@ -6,8 +6,8 @@ import {
   chromeVersion,
   connectionTrace,
   deviceFacts,
-  dnsServerInUse,
   downloadSpeed,
+  ownDns,
   probe,
   publicDns,
   stability,
@@ -56,7 +56,7 @@ export function HealthCheck() {
 
     setStage("Checking the apps, backend and DNS");
     const device = deviceFacts().catch((): Fact[] => [["Device details", "could not be read"]]);
-    const network = Promise.all([connectionTrace(), dnsServerInUse()]);
+    const network = Promise.all([connectionTrace(), ownDns()]);
     await Promise.all([
       ...HOSTS.map(async (h) => {
         const p = await probe(h.host, h.path, BACKENDS.includes(h));
@@ -108,10 +108,10 @@ export function HealthCheck() {
     const upload = await uploadSpeed().catch(() => null);
     add(() => ({ upload }));
 
-    const [[trace, dnsServer], deviceList] = await Promise.all([network, device]);
+    const [[trace, dns], deviceList] = await Promise.all([network, device]);
     setFacts([
       ["Public internet address", trace.ip || "unknown"],
-      ["DNS server in use", dnsServer || "could not be found out"],
+      ["This mirror's own DNS", dns],
       ["Country / Cloudflare location", `${trace.loc || "?"} / ${trace.colo || "?"}`],
       ["Secure connection", [trace.http, trace.tls].filter(Boolean).join(", ") || "unknown"],
       ...deviceList,

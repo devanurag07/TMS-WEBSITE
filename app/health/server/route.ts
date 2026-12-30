@@ -2,7 +2,7 @@ import { lookup } from "node:dns/promises";
 import { connect } from "node:tls";
 import { NextResponse } from "next/server";
 
-import { HOSTS, type ServerReport, type ServerResult, type Target } from "@/lib/health/targets";
+import { APPS, HOSTS, type ServerReport, type ServerResult, type Target } from "@/lib/health/targets";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,10 @@ function certDays(host: string): Promise<number | null> {
   });
 }
 
-async function check({ id, host, path }: Target): Promise<ServerResult> {
+async function check(target: Target): Promise<ServerResult> {
+  const { id, host } = target;
+  // Apps: open the real first page, so a removed or broken app doesn't count as working.
+  const path = APPS.includes(target) ? "/" : target.path;
   const addresses = lookup(host, { all: true }).then(
     (all) => all.map((a) => a.address),
     () => []
@@ -47,7 +50,7 @@ async function check({ id, host, path }: Target): Promise<ServerResult> {
     error = err.name === "TimeoutError" ? "No answer in time" : err.cause?.code || err.message;
   }
   const ms = Date.now() - started;
-  return { id, ok: status !== null && status < 500, status, ms, error, addresses: await addresses, certDays: await cert };
+  return { id, ok: status !== null && status < 500 && status !== 404, status, ms, error, addresses: await addresses, certDays: await cert };
 }
 
 export async function GET() {
