@@ -307,8 +307,8 @@ const upcomingMarkers: MapMarker[] = [
   {
     name: "Varanasi",
     coordinates: [82.9739, 25.3176],
-    labelOffset: { x: 12, y: 4 },
-    anchor: "start",
+    labelOffset: { x: 0, y: 24 },
+    anchor: "middle",
     count: 1,
   },
   {
@@ -348,6 +348,7 @@ const overviewLabelCities = new Set([
   "Bhubaneswar",
   "Jaipur",
   "Lohit",
+  "Varanasi",
 ]);
 
 type Zone = "overview" | "north" | "west" | "east" | "south";
@@ -369,8 +370,8 @@ const zoneConfigs: {
   {
     key: "north",
     label: "North",
-    center: [77, 29],
-    scale: 4000,
+    center: [79, 28.8],
+    scale: 3600,
     cities: [
       "Noida",
       "Delhi NCR",
