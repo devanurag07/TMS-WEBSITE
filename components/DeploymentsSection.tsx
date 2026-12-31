@@ -120,6 +120,7 @@ const internationalCountries = [
   { name: "Kuwait", code: "kw" },
   { name: "Kenya", code: "ke" },
   { name: "UAE", code: "ae" },
+  { name: "Israel", code: "il" },
 ];
 
 const internationalOperations: DeploymentItem[] = [
@@ -171,6 +172,13 @@ const internationalOperations: DeploymentItem[] = [
     image: ops12,
     name: "Elektra Beauty Room",
     location: "Greece",
+    isUpcoming: true,
+  },
+  {
+    id: 95,
+    image: ops12,
+    name: "Prelook",
+    location: "Israel",
     isUpcoming: true,
   },
 ];
@@ -623,14 +631,18 @@ function ExpandableGrid({
 }) {
   const [expanded, setExpanded] = useState(false);
   const sortedItems = sortDeployments(items);
-  const hasMoreDesktop = sortedItems.length > PREVIEW_COUNT;
-  const hasMoreMobile = sortedItems.length > MOBILE_PREVIEW_COUNT;
+  // Featured cards are two columns wide, so preview fewer cards to keep "Show more" in the row.
+  const extraColumns = sortedItems.filter((item) => item.featured).length;
+  const previewCount = PREVIEW_COUNT - extraColumns;
+  const mobilePreviewCount = MOBILE_PREVIEW_COUNT - extraColumns;
+  const hasMoreDesktop = sortedItems.length > previewCount;
+  const hasMoreMobile = sortedItems.length > mobilePreviewCount;
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-8 gap-6">
       {sortedItems.map((item, index) => {
-        const hiddenOnMobile = !expanded && index >= MOBILE_PREVIEW_COUNT;
-        const hiddenOnDesktop = !expanded && index >= PREVIEW_COUNT;
+        const hiddenOnMobile = !expanded && index >= mobilePreviewCount;
+        const hiddenOnDesktop = !expanded && index >= previewCount;
         const className = hiddenOnDesktop
           ? "hidden"
           : hiddenOnMobile

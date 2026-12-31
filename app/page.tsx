@@ -96,16 +96,19 @@ import WorldPresenceMapSection from "@/components/WorldPresenceMapSection";
 
 const ScrollSpyDot = ({
   active,
+  label,
   onClick,
   color,
 }: {
   active: boolean;
+  label: string;
   onClick: () => void;
   color: "white" | "teal-950";
 }) => (
   <button
     onClick={onClick}
-    aria-label="Scroll to section"
+    aria-label={`Scroll to ${label}`}
+    aria-current={active ? "true" : undefined}
     className={`hidden md:block w-3 h-3 rounded-full transition-all duration-300 z-[9999] ${active
       ? color === "white"
         ? "bg-white scale-125 shadow-[0_0_8px_rgba(255,255,255,0.8)]"
@@ -295,18 +298,18 @@ const brandCategories = [
   { title: "Partners", brands: partnerBrands },
 ];
 
+// In page order. color is the active dot's colour, so it must contrast with the section background.
 const sections = [
-  { id: "hero", color: "white" as const },
-  { id: "brands", color: "teal-950" as const },
-  { id: "our-presence", color: "white" as const },
-  { id: "global-presence", color: "teal-950" as const },
-  { id: "on-ground", color: "white" as const },
-  { id: "deployments", color: "teal-950" as const },
-  { id: "benefits", color: "white" as const },
-  { id: "comparison", color: "teal-950" as const },
-  { id: "faq", color: "white" as const },
-  { id: "contact", color: "teal-950" as const },
-  { id: "cta", color: "white" as const },
+  { id: "hero", label: "Home", color: "white" as const },
+  { id: "brands", label: "Our clients", color: "teal-950" as const },
+  { id: "our-presence", label: "Presence in India", color: "white" as const },
+  { id: "global-presence", label: "Presence worldwide", color: "teal-950" as const },
+  { id: "on-ground", label: "On the ground", color: "white" as const },
+  { id: "deployments", label: "Deployments", color: "teal-950" as const },
+  { id: "reels", label: "Instagram demos", color: "white" as const },
+  { id: "faq", label: "FAQ", color: "teal-950" as const },
+  { id: "contact", label: "Contact us", color: "teal-950" as const },
+  { id: "cta", label: "Get started", color: "white" as const },
 ];
 
 const VISITS_PREVIEW_COUNT = 4;
@@ -519,28 +522,26 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    // The active section is the last one whose top has passed the middle of the screen.
+    const updateActiveSection = () => {
+      const middle = window.innerHeight / 2;
+      let current = sections[0].id;
+      for (const { id } of sections) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= middle) current = id;
+      }
+      setActiveSection(current);
+    };
 
-        if (visible[0]) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        threshold: [0.15, 0.35, 0.55],
-        rootMargin: "-15% 0px -15% 0px",
-      },
-    );
-
-    sections.forEach((section) => {
-      const element = document.getElementById(section.id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
+    updateActiveSection();
+    // The page scrolls inside <body> (see index.css), and that event only reaches window when capturing.
+    const scrollOptions = { passive: true, capture: true };
+    window.addEventListener("scroll", updateActiveSection, scrollOptions);
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection, scrollOptions);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   const handleFaqClick = (key: string) => {
@@ -555,6 +556,7 @@ export default function Home() {
           <ScrollSpyDot
             key={section.id}
             active={activeSection === section.id}
+            label={section.label}
             color={section.color}
             onClick={() => scrollToSection(section.id)}
           />
